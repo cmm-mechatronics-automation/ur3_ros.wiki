@@ -2,17 +2,11 @@ Welcome to the ur3_ros wiki!
 
 # install
 
-* Paquete descripción del robot y simulación en gazebo:
+* [Paquete descripción del robot y simulación en gazebo](https://github.com/ros-industrial/universal_robot):
 
-https://github.com/ros-industrial/universal_robot
+* [Paquete driver de robot en ROS1](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver)
 
-* Paquete driver de robot en ROS1:
-
-https://github.com/UniversalRobots/Universal_Robots_ROS_Driver
-
-* Instrucciones de uso del robot en ROS:
-
-https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/blob/master/ur_robot_driver/doc/usage_example.md
+* [Instrucciones de uso del robot en ROS](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/blob/master/ur_robot_driver/doc/usage_example.md)
 
 
 ## Usage
@@ -36,8 +30,10 @@ Please see this [link](https://github.com/UniversalRobots/Universal_Robots_ROS_D
 ```
 
 $sudo ufw status verbose
-$sudo ufw enable # para habilitarlo
-$sudo ufw allow 50002 # habilitar puerto 50002
+# para habilitar el firewall
+$sudo ufw enable 
+# habilitar puerto 50002
+$sudo ufw allow 50002 
 $sudo ufw status verbose 
     Estado: activo
     Acceso: on (low)
@@ -59,10 +55,21 @@ $sudo ufw status verbose
 
   see the file in config/my_robot_calibration.yaml
 
-3. launch the  driver
+3. Launch the  driver and visualize in Rviz
 
 ```
-roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_config:="${HOME}/my_robot_calibration.yaml"
+$ roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_config:="${HOME}/my_robot_calibration.yaml"
+$ roslaunch ur_robot_driver example_rviz.launch
 ```
 
 
+
+4. Configurar ur3 para usar con Moveit! 
+
+4.1. ver documentación oficial
+
+ [Instrucciones de uso del robot en ROS](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/blob/master/ur_robot_driver/doc/usage_example.md)
+
+ 
+
+https://jaspereb.github.io/UR5_With_ROS_Moveit_Tutorial/
