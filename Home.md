@@ -73,3 +73,33 @@ $ roslaunch ur_robot_driver example_rviz.launch
  
 
 https://jaspereb.github.io/UR5_With_ROS_Moveit_Tutorial/
+
+4.2. Ver [this](https://github.com/jcorredorc/ur_haptics_teleop_ros) use moveit con simulador
+
+
+Gazebo
+
+```
+roslaunch ur_gazebo ur3_bringup.launch
+roslaunch ur3_moveit_config moveit_planning_execution.launch sim:=true
+roslaunch ur3_moveit_config moveit_rviz.launch
+```
+
+URSIM
+
+sudo  ./start-ursim UR3
+
+
+
+roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=127.0.0.1
+roslaunch ur_robot_driver example_rviz.launch
+
+URCap start in teach pendal
+
+rosrun ur_robot_driver test_move
+
+
+
+
+
+roslaunch ur3_moveit_config moveit_planning_execution.launch 
