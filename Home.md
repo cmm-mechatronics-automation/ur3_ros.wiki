@@ -76,8 +76,10 @@ https://jaspereb.github.io/UR5_With_ROS_Moveit_Tutorial/
 
 4.2. Ver [this](https://github.com/jcorredorc/ur_haptics_teleop_ros) use moveit con simulador
 
+4.3. ver [this](https://jaspereb.github.io/UR5_With_ROS_Moveit_Tutorial/) configurar controladores del robot real con moveit (antiguo drive de ros)
 
-Gazebo
+
+### Gazebo
 
 ```
 roslaunch ur_gazebo ur3_bringup.launch
@@ -85,21 +87,45 @@ roslaunch ur3_moveit_config moveit_planning_execution.launch sim:=true
 roslaunch ur3_moveit_config moveit_rviz.launch
 ```
 
-URSIM
+### URSIM
 
+```
 sudo  ./start-ursim UR3
+```
 
-
-
+```
 roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=127.0.0.1
 roslaunch ur_robot_driver example_rviz.launch
+```
 
-URCap start in teach pendal
+URCap start in teach pendal (URSim)
 
+#### Python example
+```
 rosrun ur_robot_driver test_move
+```
 
 
+#### Movit example
+
+```
+roslaunch ur3_moveit_config moveit_planning_execution.launch
+roslaunch ur3_moveit_config moveit_rviz.launch
+```
+
+### Robot real
+
+Configurar Urcap y bajar la velocidad del robot en el teach-pendal
 
 
+```
+roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_config:="${HOME}/my_robot_calibration.yaml"
+[ERROR] [1709916366.652921731]: A controller named 'scaled_pos_joint_traj_controller' was already loaded inside the controller manager
+[ERROR] [1709916366.659479775]: Robot control is currently inactive. Starting controllers that claim resources is currently not possible. Not starting controller 'scaled_pos_joint_traj_controller'
+[ERROR] [1709916366.659596103]: Could not switch controllers. The hardware interface combination for the requested controllers is unfeasible.
+[ERROR] [1709916390.959748865]: Can't accept new action goals. Controller is not running.
+```
 
-roslaunch ur3_moveit_config moveit_planning_execution.launch 
+```
+roslaunch ur_robot_driver example_rviz.launch
+```
