@@ -34,6 +34,8 @@ $sudo ufw status verbose
 $sudo ufw enable 
 # habilitar puerto 50002
 $sudo ufw allow 50002 
+# habilitar puerto 50001
+$sudo ufw allow 50001 
 $sudo ufw status verbose 
     Estado: activo
     Acceso: on (low)
@@ -138,7 +140,7 @@ roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_c
 
 see https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues
 
-see https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/326
+segun  [https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/326](aquí) se debe revisar el puert0 5001
 
 
 
