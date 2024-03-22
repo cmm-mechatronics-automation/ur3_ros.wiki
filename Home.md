@@ -126,6 +126,22 @@ roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_c
 [ERROR] [1709916390.959748865]: Can't accept new action goals. Controller is not running.
 ```
 
+
+```
+[ INFO] [1710518293.679905407]: Robot requested program
+[ INFO] [1710518293.680069397]: Sent program to robot
+[ERROR] [1710518310.090223703]: A controller named 'scaled_pos_joint_traj_controller' was already loaded inside the controller manager
+[ERROR] [1710518310.095368351]: Robot control is currently inactive. Starting controllers that claim resources is currently not possible. Not starting controller 'scaled_pos_joint_traj_controller'
+[ERROR] [1710518310.095443917]: Could not switch controllers. The hardware interface combination for the requested controllers is unfeasible.
+[ERROR] [1710518314.379595791]: Can't accept new action goals. Controller is not running.
+```
+
+see https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues
+
+see https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/326
+
+
+
 ```
 roslaunch ur_robot_driver example_rviz.launch
 ```
