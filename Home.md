@@ -119,6 +119,7 @@ roslaunch ur3_moveit_config moveit_rviz.launch
 
 Configurar Urcap y bajar la velocidad del robot en el teach-pendal
 
+ver [link1](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/326)
 
 ```
 roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_config:="${HOME}/my_robot_calibration.yaml"
@@ -128,7 +129,7 @@ roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=192.168.56.2 kinematics_c
 [ERROR] [1709916390.959748865]: Can't accept new action goals. Controller is not running.
 ```
 
-
+ve comment [link](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/326#issuecomment-789994575)
 ```
 [ INFO] [1710518293.679905407]: Robot requested program
 [ INFO] [1710518293.680069397]: Sent program to robot
@@ -147,3 +148,127 @@ segun  [https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/issues/32
 ```
 roslaunch ur_robot_driver example_rviz.launch
 ```
+
+
+```
+rosrun ur_robot_driver test_move
+```
+
+```
+roslaunch ur3_moveit_config moveit_planning_execution.launch
+roslaunch ur3_moveit_config moveit_rviz.launch
+```
+
+Error al planear trayectoria desde Rviz con Moveit!
+
+```
+[ INFO] [1711977041.005226626]: ParallelPlan::solve(): Solution found by one or more threads in 0.014795 seconds
+[ INFO] [1711977041.010199805]: SimpleSetup: Path simplification took 0.004813 seconds and changed from 3 to 2 states
+[ INFO] [1711977058.841172173]: Execution request received
+[ WARN] [1711977058.843250100]: Controller 'scaled_pos_joint_traj_controller' failed with error INVALID_GOAL: 
+[ WARN] [1711977058.843414739]: Controller handle scaled_pos_joint_traj_controller reports status FAILED
+[ INFO] [1711977058.843540504]: Completed trajectory execution with status FAILED ...
+[ INFO] [1711977058.843720352]: Execution completed: FAILED
+```
+
+Revisar que controladores estan siendo cargados y ejecutados,
+
+el controlador scaled_joint esta en estado stopped, cuando intento inicializarlo
+
+```
+$ rosservice call /controller_manager/list_controllers 
+controller: 
+  - 
+    name: "joint_state_controller"
+    state: "running"
+    type: "joint_state_controller/JointStateController"
+    claimed_resources: 
+      - 
+        hardware_interface: "hardware_interface::JointStateInterface"
+        resources: []
+  - 
+    name: "pos_joint_traj_controller"
+    state: "initialized"
+    type: "position_controllers/JointTrajectoryController"
+    claimed_resources: 
+      - 
+        hardware_interface: "hardware_interface::PositionJointInterface"
+        resources: 
+          - elbow_joint
+          - shoulder_lift_joint
+          - shoulder_pan_joint
+          - wrist_1_joint
+          - wrist_2_joint
+          - wrist_3_joint
+  - 
+    name: "scaled_pos_joint_traj_controller"
+    state: "stopped"
+    type: "position_controllers/ScaledJointTrajectoryController"
+    claimed_resources: 
+      - 
+        hardware_interface: "scaled_controllers::ScaledPositionJointInterface"
+        resources: 
+          - elbow_joint
+          - shoulder_lift_joint
+          - shoulder_pan_joint
+          - wrist_1_joint
+          - wrist_2_joint
+          - wrist_3_joint
+  - 
+    name: "joint_group_vel_controller"
+    state: "initialized"
+    type: "velocity_controllers/JointGroupVelocityController"
+    claimed_resources: 
+      - 
+        hardware_interface: "hardware_interface::VelocityJointInterface"
+        resources: 
+          - elbow_joint
+          - shoulder_lift_joint
+          - shoulder_pan_joint
+          - wrist_1_joint
+          - wrist_2_joint
+          - wrist_3_joint
+  - 
+    name: "speed_scaling_state_controller"
+    state: "running"
+    type: "scaled_controllers/SpeedScalingStateController"
+    claimed_resources: 
+      - 
+        hardware_interface: "scaled_controllers::SpeedScalingInterface"
+        resources: []
+  - 
+    name: "force_torque_sensor_controller"
+    state: "running"
+    type: "force_torque_sensor_controller/ForceTorqueSensorController"
+    claimed_resources: 
+      - 
+        hardware_interface: "hardware_interface::ForceTorqueSensorInterface"
+        resources: []
+```
+
+```
+$ rosservice call /controller_manager/switch_controller "start_controllers: []
+stop_controllers: ['joint_state_controller']
+strictness: 2
+start_asap: false
+timeout: 0.0"
+ok: True
+```
+
+```
+$ rosservice call /controller_manager/switch_controller "start_controllers: ['scaled_pos_joint_traj_controller']
+stop_controllers: []
+strictness: 2
+start_asap: false
+timeout: 0.0"
+ok: False
+```
+
+en la consola del driver  sale este error:
+
+```
+[ERROR] [1711979741.742103322]: Robot control is currently inactive. Starting controllers that claim resources is currently not possible. Not starting controller 'scaled_pos_joint_traj_controller'
+[ERROR] [1711979741.742234109]: Could not switch controllers. The hardware interface combination for the requested controllers is unfeasible.
+```
+
+Se debe probar donde se está lanzando el controlador, creo que es en el driver_ros de ur, y ver si es necesario cambiarlo por el que usa moveit, o al contrario.
