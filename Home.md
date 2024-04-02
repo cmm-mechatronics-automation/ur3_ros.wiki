@@ -92,7 +92,7 @@ roslaunch ur3_moveit_config moveit_rviz.launch
 ### URSIM
 
 ```
-sudo  ./start-ursim UR3
+sudo  ./start-ursim.sh UR3
 ```
 
 ```
@@ -100,7 +100,9 @@ roslaunch ur_robot_driver ur3_bringup.launch robot_ip:=127.0.0.1
 roslaunch ur_robot_driver example_rviz.launch
 ```
 
-URCap start in teach pendal (URSim)
+URCap start external control in teach pendal (URSim)
+
+
 
 #### Python example
 ```
@@ -108,7 +110,7 @@ rosrun ur_robot_driver test_move
 ```
 
 
-#### Movit example
+#### Moveit example
 
 ```
 roslaunch ur3_moveit_config moveit_planning_execution.launch
